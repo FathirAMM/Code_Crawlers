@@ -1,3 +1,4 @@
+import config
 import os
 import uuid
 import base64
@@ -23,11 +24,11 @@ import tempfile
 import shutil
 
 # openai_key
-openai_api_key = ""
+openai_api_key = config.OPENAI_API_KEY
 
 # initializing pinecone index
-pc = Pinecone(api_key="")
-index = pc.Index("multimodal")
+pc = Pinecone(api_key=config.PINECONE_API_KEY)
+index = pc.Index(config.PINECONE_INDEX)
 
 openai_client = OpenAI(api_key=openai_api_key)
 MODEL = "text-embedding-ada-002"

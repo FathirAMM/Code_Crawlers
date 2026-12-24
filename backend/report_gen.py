@@ -1,3 +1,4 @@
+import config
 from IPython import display
 from langchain.chat_models import ChatOpenAI
 from langchain.embeddings import OpenAIEmbeddings as fe
@@ -8,7 +9,7 @@ from docx import Document
 from docx2pdf import convert
 
 
-openai_api_key = ""
+openai_api_key = config.OPENAI_API_KEY
 
 prompt_template = """
 You are financial analyst and summary report writer using the providial informations.
@@ -18,11 +19,10 @@ Question: {question}
 write the report with a suitable heading and use bullet points and other report wirting technics.
 Answer:
 """
-csv_file = "/Users/sivagar/Documents/my_projects/hackathon/report_data.csv"
-docx_file = (
-    "/Users/sivagar/Documents/my_projects/hackathon/economic_analysis_report.docx"
-)
-pdf_file = "/Users/sivagar/Documents/my_projects/hackathon/report.pdf"
+# Same file that feed_back.save_report_to_csv writes to
+csv_file = str(config.REPORT_DIR / "report_data.csv")
+docx_file = str(config.REPORT_DIR / "economic_analysis_report.docx")
+pdf_file = str(config.REPORT_DIR / "report.pdf")
 
 question = "summarize these texts and give me the organized report"
 

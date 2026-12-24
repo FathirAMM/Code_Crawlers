@@ -1,3 +1,4 @@
+import config
 import os
 from langchain.embeddings import OpenAIEmbeddings
 from langchain.chains import LLMChain
@@ -58,8 +59,8 @@ def evaluate_rag_using_ragas(
     embeddings = OpenAIEmbeddings(model=model_name, openai_api_key=openai_api_key)
 
     # loading pinecone db
-    pc = Pinecone(api_key="")
-    index = pc.Index("multimodal")
+    pc = Pinecone(api_key=config.PINECONE_API_KEY)
+    index = pc.Index(config.PINECONE_INDEX)
     model_name = "text-embedding-ada-002"
     embed = OpenAIEmbeddings(model=model_name, openai_api_key=openai_api_key)
     text_field = "text"

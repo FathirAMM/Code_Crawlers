@@ -1,0 +1,25 @@
+# Backend packages, taken from the imports in backend/*.py.
+# The code uses the 2024 LangChain APIs (langchain.chat_models etc.), so keep langchain < 0.3.
+flask
+flask-cors
+python-dotenv
+openai
+tiktoken
+langchain>=0.1,<0.3
+langchain-community<0.3
+langchain-core<0.3
+langchain-openai<0.2
+langchain-pinecone<0.2
+langchain-together<0.2
+pinecone-client
+faiss-cpu
+unstructured[pdf]
+pandas
+numpy
+beautifulsoup4
+googlesearch-python
+python-docx
+docx2pdf
+ragas
+datasets
+ipython

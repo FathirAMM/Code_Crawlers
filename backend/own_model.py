@@ -1,3 +1,4 @@
+import config
 import os
 import uuid
 import base64
@@ -17,7 +18,7 @@ import numpy as np
 from langchain_community.chat_models import ChatAnthropic
 
 
-openai_api_key = ""
+openai_api_key = config.OPENAI_API_KEY
 
 prompt_template = """
 You are financial analyst tasking with providing investment advice.
@@ -34,8 +35,8 @@ embeddings = OpenAIEmbeddings(openai_api_key=openai_api_key)
 db = FAISS.load_local("faiss_index", embeddings)
 
 # loading pinecone db
-pc = Pinecone(api_key="")
-index = pc.Index("multimodal")
+pc = Pinecone(api_key=config.PINECONE_API_KEY)
+index = pc.Index(config.PINECONE_INDEX)
 model_name = "text-embedding-ada-002"
 embed = OpenAIEmbeddings(model=model_name, openai_api_key=openai_api_key)
 text_field = "text"
