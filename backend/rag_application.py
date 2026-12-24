@@ -1,3 +1,4 @@
+import config
 # solved pine cone issue
 
 import os
@@ -28,9 +29,9 @@ from langchain_together import TogetherEmbeddings
 from langchain_community.llms import Together
 from googlesearch import search
 
-openai_api_key = ""
-claude_api_key = ""
-together_api_key = ""
+openai_api_key = config.OPENAI_API_KEY
+claude_api_key = config.ANTHROPIC_API_KEY
+together_api_key = config.TOGETHER_API_KEY
 
 prompt_template = """
 You are financial analyst tasking with providing investment advice.
@@ -48,8 +49,8 @@ db = FAISS.load_local("faiss_index_new", embeddings)
 
 
 # loading pinecone db
-pc = Pinecone(api_key="")
-index = pc.Index("multimodal")
+pc = Pinecone(api_key=config.PINECONE_API_KEY)
+index = pc.Index(config.PINECONE_INDEX)
 model_name = "text-embedding-ada-002"
 embed = pe(model=model_name, openai_api_key=openai_api_key)
 text_field = "text"

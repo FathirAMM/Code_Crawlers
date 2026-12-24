@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+.env
+backend/.env
+backend/reports/
+backend/faiss_index*/
+backend/images*/
+node_modules/
+New folder/dist/
