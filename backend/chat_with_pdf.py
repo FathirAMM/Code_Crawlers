@@ -1,3 +1,4 @@
+import config
 import os
 import uuid
 import base64
@@ -23,7 +24,7 @@ from langchain.memory import ConversationBufferMemory
 from langchain.chat_models import ChatOpenAI
 
 
-openai_api_key = ""
+openai_api_key = config.OPENAI_API_KEY
 
 prompt_template = """
 You are document analyst tasking with providing insights from documents.

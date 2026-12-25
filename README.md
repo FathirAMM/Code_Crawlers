@@ -1,86 +1,64 @@
-# Project Name
+# Code Crawlers: financial RAG assistant
 
-## Description
+A hackathon project (2024): a React chat UI and a Flask backend that answer questions about
+Sri Lanka's annual economic reports. It uses retrieval-augmented generation (RAG) over PDFs,
+CSVs and web pages, stored in FAISS or Pinecone, and adds a few extra tools.
 
-This project is a full-stack web application built with React.js for the frontend and Flask for the backend. It serves as a boilerplate for creating web applications that require dynamic frontend interactions and a robust backend server.
+## What it can do
 
-## Features
+- **Ask questions** (`/api/answer_question`): answers from the indexed reports with GPT-4/3.5,
+  Claude, Mistral, Llama 2 or Gemma (via Together), plus related images and web links.
+- **Add documents** (`/api/inject_to_vector_db`): upload a PDF or CSV, or give a URL, and
+  index it in FAISS or Pinecone.
+- **Chat with a PDF** (`/api/chat_with_pdfs`): ask about a single uploaded PDF.
+- **Fine-tune** (`/api/finetune`): start an OpenAI fine-tuning job from a JSONL file.
+- **Feedback and reports** (`/api/submit_feedback`, `/api/submit_report`,
+  `/api/report_generation`): save answers and turn the last few into a Word/PDF report.
+- **Evaluate** (`/api/evaluation`): score the RAG answers with RAGAS.
 
-- **React Frontend**: Utilizes React.js to create dynamic and responsive user interfaces.
-- **Flask Backend**: Employs Flask, a lightweight Python web framework, to handle server-side logic and API requests.
-- **RESTful API**: Implements a RESTful API architecture for communication between the frontend and backend.
-- **Database Integration**: Easily integrates with various databases such as SQLite, MySQL, or PostgreSQL for persistent data storage.
-- **Authentication**: Provides authentication mechanisms such as JWT tokens for securing endpoints and managing user sessions.
-- **Scalable**: Designed with scalability in mind, allowing for easy expansion and addition of new features.
-- **Customizable**: Offers a modular structure that enables developers to customize and extend functionalities according to project requirements.
-  
-## Installation
+## Layout
 
-1. Clone the repository:
+```
+backend/        Flask API (flask_app.py) and the RAG, indexing and report modules
+  config.py     all keys and paths, read from environment variables / backend/.env
+  helpers.py    small request helpers (tested)
+  tests/        unit tests (no API keys needed)
+New folder/     React + webpack frontend (chat UI)
+```
 
-    ```
-    git clone https://github.com/FathirAMM/Code_Crawlers/
-    ```
+## Run it
 
-2. Navigate to the project directory:
+1. Backend:
+   ```bash
+   cd backend
+   cp .env.example .env        # then add your keys
+   pip install -r requirements.txt
+   python flask_app.py         # http://localhost:5000
+   ```
+   The answer endpoints also need the FAISS index folders (`faiss_index`, `faiss_index_new`,
+   `faiss_index_chat`) that the indexing endpoint creates, or a filled Pinecone index.
+2. Frontend:
+   ```bash
+   cd "New folder"
+   npm install
+   npm start
+   ```
 
-    ```
-    cd Code_Crawlers-main
-    ```
+## Settings (`backend/.env`)
 
-3. Install frontend dependencies:
+| Variable | Used for |
+|---|---|
+| `OPENAI_API_KEY` | GPT models and embeddings |
+| `ANTHROPIC_API_KEY` | Claude |
+| `TOGETHER_API_KEY` | Mistral, Llama 2, Gemma |
+| `PINECONE_API_KEY`, `PINECONE_INDEX` | Pinecone vector store (index default `multimodal`) |
+| `REPORT_DIR` | where feedback, report CSVs and generated reports go (default `backend/reports`) |
 
-    ```
-    cd frontend
-    npm install
-    ```
+Keep keys in `backend/.env` only; it is git-ignored.
 
-4. Install backend dependencies:
+## Tests
 
-    ```
-    cd ..
-    cd backend
-    pip install -r requirements.txt
-    ```
-
-## Usage
-
-1. Start the backend server:
-
-    ```
-    cd ..
-    cd backend
-    python app.py
-    ```
-
-2. Start the frontend development server:
-
-    ```
-    cd ..
-    cd newfolder
-    npm start
-    ```
-
-3. Access the application in your web browser at `http://localhost:3000`.
-
-## Configuration
-
-- **Backend Configuration**: Modify `config.py` file in the backend directory to adjust server configurations such as database settings, secret keys, etc.
-  
-- **Frontend Configuration**: Update `src/config.js` file in the newfolder directory to specify backend API endpoints or any other frontend settings.
-
-## Contributing
-
-Contributions are welcome! Please follow the [contribution guidelines](CONTRIBUTING.md).
-
-## License
-
-This project is licensed under the [MIT License](LICENSE).
-
-## Acknowledgements
-
-Special thanks to the creators and contributors of React.js and Flask for providing powerful tools to build web applications.
-
-## Contact
-
-For any inquiries or feedback, feel free to contact us at [email@example.com](mailto:email@example.com).
+```bash
+cd backend
+python -m unittest discover -s tests -v
+```
